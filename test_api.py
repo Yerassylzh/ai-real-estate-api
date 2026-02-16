@@ -13,7 +13,9 @@ def test_sheets():
     url = f"{BASE_URL}/api/sheets?sheet_id={sheet_id}"
     headers = {"Authorization": f"Bearer {AUTH_TOKEN}"}
     response = requests.get(url, headers=headers, timeout=30)
-    print(response.text)
+    data = response.json()
+    print(f"Success: {data.get('success')}")
+    print(f"Data preview: {data.get('data')[:200]}..." if len(data.get('data', '')) > 200 else f"Data: {data.get('data')}")
 
 
 def test_document():
@@ -21,7 +23,9 @@ def test_document():
     url = f"{BASE_URL}/api/document?document_id={document_id}"
     headers = {"Authorization": f"Bearer {AUTH_TOKEN}"}
     response = requests.get(url, headers=headers, timeout=30)
-    print(response.text)
+    data = response.json()
+    print(f"Success: {data.get('success')}")
+    print(f"Data preview: {data.get('data')[:200]}..." if len(data.get('data', '')) > 200 else f"Data: {data.get('data')}")
 
 
 def test_calendar_book():

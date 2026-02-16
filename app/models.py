@@ -65,3 +65,17 @@ class LeadResponse(BaseModel):
     success: bool
     message: str
     row_number: int = None
+
+
+class SheetsResponse(BaseModel):
+    """Response for sheets data retrieval."""
+    success: bool
+    data: str
+    message: str = None
+
+
+class DocumentResponse(BaseModel):
+    """Response for document data retrieval."""
+    success: bool
+    data: str
+    message: str = None

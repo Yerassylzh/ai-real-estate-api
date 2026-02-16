@@ -29,7 +29,13 @@ Set `API_AUTH_TOKEN` in `.env` file.
 
 Fetches Google Sheets data as CSV.
 
-**Response:** CSV formatted text
+**Response:**
+```json
+{
+  "success": true,
+  "data": "Name,Email,Phone\nJohn Doe,john@example.com,+1234567890\n..."
+}
+```
 
 ---
 
@@ -71,7 +77,13 @@ Appends lead data to Google Sheets.
 
 Fetches Google Docs content as plain text.
 
-**Response:** Plain text
+**Response:**
+```json
+{
+  "success": true,
+  "data": "Document content goes here..."
+}
+```
 
 ---
 
