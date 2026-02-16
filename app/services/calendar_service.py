@@ -9,7 +9,7 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from app.config import Config
 from app.models import BookingRequest, BookingResponse, EventDetails
-from app.utils import parse_datetime
+from app.utils import parse_datetime, now
 
 logger = logging.getLogger(__name__)
 
@@ -126,30 +126,32 @@ async def create_booking(booking: BookingRequest) -> BookingResponse:
         )
 
 
-async def get_upcoming_events(max_results: int = 10, days_ahead: int = 7) -> list[EventDetails]:
+async def get_upcoming_events(max_results: int = 10, days_ahead: int = 7) -> list:
     """
-    Get upcoming calendar events.
+    Get upcoming calendar events with minimal info (start time and duration only).
     
     Args:
         max_results: Maximum number of events to return
         days_ahead: Number of days ahead to look
         
     Returns:
-        List of event details
+        List of event slots with start_time and duration
     """
     logger.info(f"Fetching upcoming events (max: {max_results}, days: {days_ahead})")
     
     try:
         service = get_calendar_service()
         
-        # Get current time and time range
-        now = datetime.utcnow()
-        time_max = now + timedelta(days=days_ahead)
+        # Get current time and time range in configured timezone
+        current_time = now()
+        time_max = current_time + timedelta(days=days_ahead)
+        
+        logger.info(f"Querying calendar from {current_time.isoformat()} to {time_max.isoformat()}")
         
         events_result = service.events().list(
             calendarId=Config.CALENDAR_ID,
-            timeMin=now.isoformat() + 'Z',
-            timeMax=time_max.isoformat() + 'Z',
+            timeMin=current_time.isoformat(),
+            timeMax=time_max.isoformat(),
             maxResults=max_results,
             singleEvents=True,
             orderBy='startTime'
@@ -159,14 +161,19 @@ async def get_upcoming_events(max_results: int = 10, days_ahead: int = 7) -> lis
         
         event_list = []
         for event in events:
-            event_list.append(EventDetails(
-                event_id=event['id'],
-                summary=event.get('summary', 'No Title'),
-                start_time=event['start'].get('dateTime', event['start'].get('date')),
-                end_time=event['end'].get('dateTime', event['end'].get('date')),
-                description=event.get('description', ''),
-                location=event.get('location', '')
-            ))
+            start_str = event['start'].get('dateTime', event['start'].get('date'))
+            end_str = event['end'].get('dateTime', event['end'].get('date'))
+            
+            # Calculate duration in minutes
+            from datetime import datetime
+            start_dt = datetime.fromisoformat(start_str.replace('Z', '+00:00'))
+            end_dt = datetime.fromisoformat(end_str.replace('Z', '+00:00'))
+            duration = int((end_dt - start_dt).total_seconds() / 60)
+            
+            event_list.append({
+                'start_time': start_str,
+                'duration_minutes': duration
+            })
         
         logger.info(f"Retrieved {len(event_list)} upcoming events")
         return event_list

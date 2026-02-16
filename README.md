@@ -122,40 +122,26 @@ Creates a calendar booking.
 
 **GET** `/api/calendar/events?max_results=10&days_ahead=7`
 
-Gets upcoming calendar events.
+Gets upcoming calendar events (minimal info for AI).
 
 **Response:**
 ```json
 {
   "events": [
     {
-      "event_id": "abc123",
-      "summary": "Property Viewing - John Doe",
-      "start_time": "2026-03-15T14:00:00",
-      "end_time": "2026-03-15T15:00:00",
-      "description": "Client: John Doe\nPhone: +1234567890",
-      "location": "123 Main St"
+      "start_time": "2026-03-15T14:00:00+05:00",
+      "duration_minutes": 60
+    },
+    {
+      "start_time": "2026-03-16T10:00:00+05:00",
+      "duration_minutes": 90
     }
   ],
-  "count": 1
+  "count": 2
 }
 ```
 
----
-
-### 📅 Calendar - Cancel Booking
-
-**DELETE** `/api/calendar/cancel/{event_id}`
-
-Cancels a calendar booking.
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "Booking cancelled successfully"
-}
-```
+**Note:** Returns only time and duration to minimize token usage for AI processing.
 
 ## Configuration
 

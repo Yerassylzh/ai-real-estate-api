@@ -87,20 +87,11 @@ def test_calendar_list():
     print(response.text)
 
 
-def test_calendar_cancel():
-    event_id = input("event_id: ")
-    url = f"{BASE_URL}/api/calendar/cancel/{event_id}"
-    headers = {"Authorization": f"Bearer {AUTH_TOKEN}"}
-    response = requests.delete(url, headers=headers, timeout=30)
-    print(response.text)
-
-
 print("1. Sheets")
 print("2. Document")
 print("3. Calendar - Book")
 print("4. Calendar - List Events")
-print("5. Calendar - Cancel")
-print("6. Add Lead to Sheet")
+print("5. Add Lead to Sheet")
 choice = input("Choice: ")
 
 if choice == "1":
@@ -112,6 +103,4 @@ elif choice == "3":
 elif choice == "4":
     test_calendar_list()
 elif choice == "5":
-    test_calendar_cancel()
-elif choice == "6":
     test_add_lead()

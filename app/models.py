@@ -43,9 +43,15 @@ class EventDetails(BaseModel):
     location: str = None
 
 
+class EventSlot(BaseModel):
+    """Simplified event slot for availability checking."""
+    start_time: str = Field(..., description="Event start time (ISO format)")
+    duration_minutes: int = Field(..., description="Event duration in minutes")
+
+
 class EventListResponse(BaseModel):
     """List of calendar events."""
-    events: list[EventDetails]
+    events: list[EventSlot]
     count: int
 
 

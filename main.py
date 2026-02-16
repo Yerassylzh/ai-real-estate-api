@@ -54,8 +54,7 @@ async def root() -> Dict[str, any]:
             "/api/sheets/leads",
             "/api/document",
             "/api/calendar/book",
-            "/api/calendar/events",
-            "/api/calendar/cancel/{event_id}"
+            "/api/calendar/events"
         ]
     }
 
