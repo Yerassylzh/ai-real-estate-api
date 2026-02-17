@@ -21,6 +21,19 @@ Authorization: Bearer your-token-here
 
 Set `API_AUTH_TOKEN` in `.env` file.
 
+## Voiceflow Compatibility
+
+**String Integers:** Voiceflow sends all numbers as strings. All integer parameters (`duration_minutes`, `max_results`, `days_ahead`) accept both string and integer values:
+
+```json
+{
+  "duration_minutes": 60,     // ✅ Works
+  "duration_minutes": "60"    // ✅ Also works (auto-converted)
+}
+```
+
+**For developers:** See [VOICEFLOW_INTEGRATION.md](VOICEFLOW_INTEGRATION.md) for detailed guide on using the reusable utilities.
+
 ## API Endpoints
 
 ### 📊 Google Sheets - Get CSV Data

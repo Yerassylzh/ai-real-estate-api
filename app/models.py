@@ -1,5 +1,6 @@
 """Pydantic models for API requests and responses."""
 from pydantic import BaseModel, Field
+from app.utils.voiceflow import IntFromStr
 
 
 class ErrorResponse(BaseModel):
@@ -18,7 +19,7 @@ class BookingRequest(BaseModel):
     """Calendar booking request model."""
     date: str = Field(..., description="Booking date (YYYY-MM-DD)")
     time: str = Field(..., description="Booking time (HH:MM)")
-    duration_minutes: int = Field(60, description="Duration in minutes")
+    duration_minutes: IntFromStr = Field(60, description="Duration in minutes")
     client_name: str = Field(..., description="Client name")
     client_phone: str = Field(None, description="Client phone number (optional)")
     property_address: str = Field(None, description="Property address (optional)")
